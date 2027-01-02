@@ -3,9 +3,6 @@
 import sys
 import logging
 import signal
-# usePyside = False
-# if usePyside:
-#     import PySide2 as PyQt5
 # QPushButton, QLabel, QLineEdit,
 from PySide2 import QtCore, QtGui
 from PySide2.QtWidgets import QApplication, QMainWindow, QWidget, QVBoxLayout, QMessageBox
@@ -98,8 +95,12 @@ def main():
     """
     logging.basicConfig(level=logging.DEBUG)
     app = QApplication(sys.argv)
-    _main_window = MainWindow()
-    sys.exit(app.exec_())
+    window = MainWindow()
+    status = app.exec_()
+    # Destroy the window while the QApplication still exists: a PySide2 widget
+    # that outlives its QApplication can crash the interpreter on exit.
+    del window
+    sys.exit(status)
 
 
 if __name__ == '__main__':
